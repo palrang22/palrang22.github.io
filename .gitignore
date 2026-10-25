@@ -3,6 +3,9 @@
 vendor
 Gemfile.lock
 
+# Sources
+sources
+
 # Jekyll cache
 .jekyll-cache
 .jekyll-metadata
