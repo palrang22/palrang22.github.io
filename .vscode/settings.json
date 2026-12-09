@@ -1,35 +1,10 @@
 {
-  // Prettier
-  "editor.defaultFormatter": "esbenp.prettier-vscode",
-  "editor.formatOnSave": true,
-  // Shopify Liquid
-  "files.associations": {
-    "*.html": "liquid"
-  },
-  "[markdown]": {
-    "editor.defaultFormatter": "yzhang.markdown-all-in-one"
-  },
-  // Formatter
-  "[html][liquid]": {
-    "editor.defaultFormatter": "Shopify.theme-check-vscode"
-  },
-  "[shellscript]": {
-    "editor.defaultFormatter": "mkhl.shfmt"
-  },
-  // Disable vscode built-in stylelint
-  "css.validate": false,
-  "scss.validate": false,
-  "less.validate": false,
-  // Stylint extension settings
-  "stylelint.snippet": ["css", "scss"],
-  "stylelint.validate": ["css", "scss"],
   // Run tasks in macOS
   "terminal.integrated.profiles.osx": {
     "zsh": { "path": "/bin/zsh", "args": ["-l", "-i"] }
   },
-  // Paste Image: 붙여넣은 이미지를 글별 폴더로 저장하고 루트 절대경로로 삽입
-  "pasteImage.path": "${projectRoot}/assets/img/${currentFileNameWithoutExt}",
-  "pasteImage.basePath": "${projectRoot}",
-  "pasteImage.prefix": "/",
-  "pasteImage.namePrefix": "${currentFileNameWithoutExt}-"
+  // Paste Image: 붙여넣은 이미지를 글 폴더(src/content/posts/<slug>/)에 저장하고 상대경로로 삽입
+  "pasteImage.path": "${currentFileDir}",
+  "pasteImage.basePath": "${currentFileDir}",
+  "pasteImage.prefix": "./"
 }
