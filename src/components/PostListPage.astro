@@ -1,0 +1,44 @@
+---
+import type { CollectionEntry } from "astro:content";
+import Pagination from "@components/control/Pagination.astro";
+import PostPage from "@components/PostPage.astro";
+import I18nKey from "@i18n/i18nKey";
+import { i18n } from "@i18n/translation";
+import MainGridLayout from "@layouts/MainGridLayout.astro";
+import type { Page } from "astro";
+import { Icon } from "astro-icon/components";
+
+interface Props {
+	page: Page<CollectionEntry<"posts">>;
+	/** Site-relative path of page 1 */
+	basePath: string;
+	icon: string;
+	/** Breadcrumb; the last item is the current list */
+	crumbs: { name: string; url?: string }[];
+}
+
+const { page, basePath, icon, crumbs } = Astro.props;
+const title = crumbs.map((c) => c.name).join(" / ");
+---
+
+<MainGridLayout title={title}>
+    <div class="card-base flex items-center gap-3 px-6 md:px-9 py-5 mb-4 onload-animation">
+        <Icon name={icon} class="text-2xl shrink-0 text-[var(--primary)]"></Icon>
+        <div class="flex flex-wrap items-center gap-x-2 text-xl font-bold text-90">
+            {crumbs.map((c, i) => (
+                <>
+                    {i > 0 && <span class="text-30">/</span>}
+                    {c.url
+                        ? <a href={c.url} class="transition hover:text-[var(--primary)]">{c.name}</a>
+                        : <span>{c.name}</span>}
+                </>
+            ))}
+        </div>
+        <div class="ml-auto shrink-0 text-sm text-50">
+            {page.total} {i18n(page.total === 1 ? I18nKey.postCount : I18nKey.postsCount)}
+        </div>
+    </div>
+    <PostPage page={page}></PostPage>
+    <Pagination class="mx-auto onload-animation" page={page} basePath={basePath}
+                style={`animation-delay: calc(var(--content-delay) + ${page.data.length * 50}ms)`}></Pagination>
+</MainGridLayout>

@@ -14,6 +14,13 @@ _site
 # RubyGems
 *.gem
 
+# Astro
+dist/
+.astro/
+.env
+.env.production
+pnpm-debug.log*
+
 # NPM dependencies
 node_modules
 package-lock.json
@@ -33,3 +40,12 @@ assets/js/dist
 *~
 .DS_Store
 Thumbs.db
+
+# Local planning / AI assistant docs
+/PLAN*.md
+/plan*.md
+/plans/
+CLAUDE.md
+CLAUDE.local.md
+AGENTS.md
+.claude/

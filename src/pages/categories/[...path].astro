@@ -1,0 +1,42 @@
+---
+import PostListPage from "@components/PostListPage.astro";
+import { PAGE_SIZE } from "@constants/constants";
+import {
+	getCategoryTree,
+	getSortedPosts,
+	paginatePostList,
+} from "@utils/content-utils";
+import { getCategoryPath, getCategoryUrl } from "@utils/url-utils";
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+
+export const getStaticPaths = (async () => {
+	const posts = await getSortedPosts();
+	const tree = await getCategoryTree();
+	return tree
+		.flatMap((top) => [top, ...top.children])
+		.flatMap((node) => {
+			const items = posts.filter((post) =>
+				node.path.every((name, i) => post.data.category[i] === name),
+			);
+			return paginatePostList(
+				items,
+				getCategoryPath(node.path),
+				"/categories/",
+				PAGE_SIZE,
+			).map(({ params, props }) => ({ params, props: { ...props, node } }));
+		});
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { page, node } = Astro.props;
+const [topName] = node.path;
+const isTop = node.path.length === 1;
+const crumbs = isTop
+	? [{ name: topName }]
+	: [{ name: topName, url: getCategoryUrl([topName]) }, { name: node.name }];
+---
+
+<PostListPage page={page} basePath={getCategoryPath(node.path)}
+              icon={isTop ? "material-symbols:folder-open-rounded" : "material-symbols:folder-rounded"}
+              crumbs={crumbs} />

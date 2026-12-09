@@ -1,0 +1,11 @@
+/*
+ * Single entry for the Tailwind-processed styles. postcss-import inlines these into one file,
+ * so classes defined in main.css (`link`, `btn-regular-dark`, ...) exist before other files @apply them.
+ * Processing them as separate files made the build fail at random ("The `link` class does not exist").
+ */
+@import "./main.css";
+@import "./markdown.css";
+@import "./expressive-code.css";
+@import "./photoswipe.css";
+@import "./scrollbar.css";
+@import "./transition.css";

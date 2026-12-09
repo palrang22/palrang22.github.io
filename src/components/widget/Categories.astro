@@ -1,0 +1,78 @@
+---
+import { Icon } from "astro-icon/components";
+import I18nKey from "../../i18n/i18nKey";
+import { i18n } from "../../i18n/translation";
+import { getCategoryTree } from "../../utils/content-utils";
+import WidgetLayout from "./WidgetLayout.astro";
+
+const tree = await getCategoryTree();
+
+const ROW_HEIGHT_REM = 2.5;
+const COLLAPSE_THRESHOLD = 10;
+const isCollapsed = tree.length > COLLAPSE_THRESHOLD;
+const collapsedHeight = `${COLLAPSE_THRESHOLD * ROW_HEIGHT_REM}rem`;
+
+interface Props {
+	class?: string;
+	style?: string;
+}
+const className = Astro.props.class;
+const style = Astro.props.style;
+
+const rowClass = `category-row group flex items-center h-10 rounded-lg pl-1.5 pr-2 gap-1.5 transition
+    text-neutral-700 dark:text-neutral-300 hover:bg-[var(--btn-plain-bg-hover)] active:bg-[var(--btn-plain-bg-active)]`;
+const linkClass =
+	"flex-1 min-w-0 truncate transition hover:text-[var(--primary)]";
+const badgeClass = `shrink-0 px-2 h-7 min-w-[2rem] rounded-lg text-sm font-bold flex items-center justify-center transition
+    text-[var(--btn-content)] dark:text-[var(--deep-text)] bg-[var(--btn-regular-bg)] dark:bg-[var(--primary)]`;
+---
+
+<WidgetLayout name={i18n(I18nKey.categories)} id="categories" isCollapsed={isCollapsed} collapsedHeight={collapsedHeight}
+              class={className} style={style}>
+    <ul class="category-tree">
+        {tree.map((top) => (
+            <li>
+                <details>
+                    <summary class={rowClass} aria-label={`${top.name} 하위 카테고리 펼치기`}>
+                        <Icon name="material-symbols:chevron-right-rounded" class="chevron shrink-0 text-xl text-30 transition-transform"></Icon>
+                        <Icon name="material-symbols:folder-rounded" class="folder-closed shrink-0 text-xl text-[var(--primary)]"></Icon>
+                        <Icon name="material-symbols:folder-open-rounded" class="folder-open shrink-0 text-xl text-[var(--primary)]"></Icon>
+                        <a href={top.url} class={linkClass} aria-label={`View all posts in the ${top.name} category`}>{top.name}</a>
+                        <span class={badgeClass}>{top.count}</span>
+                    </summary>
+                    <ul class="children ml-[1.125rem] pl-2.5 border-l border-[var(--line-divider)]">
+                        {top.children.map((sub) => (
+                            <li>
+                                <a href={sub.url} class={rowClass} aria-label={`View all posts in the ${top.name} / ${sub.name} category`}>
+                                    <Icon name="material-symbols:folder-outline-rounded" class="shrink-0 text-lg text-[var(--primary)] opacity-80"></Icon>
+                                    <span class="flex-1 min-w-0 truncate group-hover:text-[var(--primary)] transition">{sub.name}</span>
+                                    <span class={badgeClass}>{sub.count}</span>
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+                </details>
+            </li>
+        ))}
+    </ul>
+</WidgetLayout>
+
+<style is:global>
+    .category-tree summary {
+        list-style: none;
+        cursor: pointer;
+    }
+    .category-tree summary::-webkit-details-marker {
+        display: none;
+    }
+    .category-tree details[open] > summary .chevron {
+        transform: rotate(90deg);
+    }
+    .category-tree details > summary .folder-open,
+    .category-tree details[open] > summary .folder-closed {
+        display: none;
+    }
+    .category-tree details[open] > summary .folder-open {
+        display: block;
+    }
+</style>
