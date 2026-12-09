@@ -7,7 +7,7 @@ import WidgetLayout from "./WidgetLayout.astro";
 
 const tree = await getCategoryTree();
 
-const ROW_HEIGHT_REM = 2.5;
+const ROW_HEIGHT_REM = 2.25; // h-9 rows
 const COLLAPSE_THRESHOLD = 10;
 const isCollapsed = tree.length > COLLAPSE_THRESHOLD;
 const collapsedHeight = `${COLLAPSE_THRESHOLD * ROW_HEIGHT_REM}rem`;
@@ -19,12 +19,13 @@ interface Props {
 const className = Astro.props.class;
 const style = Astro.props.style;
 
-const rowClass = `category-row group flex items-center h-10 rounded-lg pl-1.5 pr-2 gap-1.5 transition
+const rowClass = `category-row group flex items-center h-9 rounded-lg pl-1.5 pr-2 gap-1.5 text-[0.9375rem] transition
     text-neutral-700 dark:text-neutral-300 hover:bg-[var(--btn-plain-bg-hover)] active:bg-[var(--btn-plain-bg-active)]`;
 const linkClass =
 	"flex-1 min-w-0 truncate transition hover:text-[var(--primary)]";
-const badgeClass = `shrink-0 px-2 h-7 min-w-[2rem] rounded-lg text-sm font-bold flex items-center justify-center transition
-    text-[var(--btn-content)] dark:text-[var(--deep-text)] bg-[var(--btn-regular-bg)] dark:bg-[var(--primary)]`;
+/* Same muted look as the date/folder icons on post cards (.meta-icon) */
+const badgeClass = `shrink-0 px-1.5 h-6 min-w-[1.5rem] rounded-md text-xs font-medium flex items-center justify-center transition
+    text-[var(--btn-content)] bg-[var(--btn-regular-bg)]`;
 ---
 
 <WidgetLayout name={i18n(I18nKey.categories)} id="categories" isCollapsed={isCollapsed} collapsedHeight={collapsedHeight}
@@ -41,17 +42,17 @@ const badgeClass = `shrink-0 px-2 h-7 min-w-[2rem] rounded-lg text-sm font-bold 
             <li>
                 <details>
                     <summary class={rowClass} aria-label={`${top.name} 하위 카테고리 펼치기`}>
-                        <Icon name="material-symbols:chevron-right-rounded" class="chevron shrink-0 text-xl text-30 transition-transform"></Icon>
-                        <Icon name="material-symbols:folder-rounded" class="folder-closed shrink-0 text-xl text-[var(--primary)]"></Icon>
-                        <Icon name="material-symbols:folder-open-rounded" class="folder-open shrink-0 text-xl text-[var(--primary)]"></Icon>
+                        <Icon name="material-symbols:chevron-right-rounded" class="chevron shrink-0 text-lg text-30 transition-transform"></Icon>
+                        <Icon name="material-symbols:folder-rounded" class="folder-closed shrink-0 text-lg text-[var(--primary)]"></Icon>
+                        <Icon name="material-symbols:folder-open-rounded" class="folder-open shrink-0 text-lg text-[var(--primary)]"></Icon>
                         <a href={top.url} class={linkClass} aria-label={`View all posts in the ${top.name} category`}>{top.name}</a>
                         <span class={badgeClass}>{top.count}</span>
                     </summary>
-                    <ul class="children ml-[1.125rem] pl-2.5 border-l border-[var(--line-divider)]">
+                    <ul class="children ml-[0.9375rem] pl-2.5 border-l border-[var(--line-divider)]">
                         {top.children.map((sub) => (
                             <li>
                                 <a href={sub.url} class={rowClass} aria-label={`View all posts in the ${top.name} / ${sub.name} category`}>
-                                    <Icon name="material-symbols:folder-outline-rounded" class="shrink-0 text-lg text-[var(--primary)] opacity-80"></Icon>
+                                    <Icon name="material-symbols:folder-outline-rounded" class="shrink-0 text-base text-[var(--primary)] opacity-80"></Icon>
                                     <span class="flex-1 min-w-0 truncate group-hover:text-[var(--primary)] transition">{sub.name}</span>
                                     <span class={badgeClass}>{sub.count}</span>
                                 </a>
