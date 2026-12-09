@@ -524,16 +524,20 @@ async function renderMermaid() {
 	await mermaid.run({ nodes: stale });
 }
 
-renderMermaid();
-new MutationObserver(renderMermaid).observe(document.documentElement, {
-	attributes: true,
-	attributeFilter: ["class"],
-});
-const setupMermaid = () => window.swup.hooks.on("page:view", renderMermaid);
-if (window.swup) {
-	setupMermaid();
-} else {
-	document.addEventListener("swup:enable", setupMermaid);
+// swup may re-run this script on navigation; the observer and hook must exist once
+if (!document.documentElement.dataset.mermaidBound) {
+	document.documentElement.dataset.mermaidBound = "true";
+	renderMermaid();
+	new MutationObserver(renderMermaid).observe(document.documentElement, {
+		attributes: true,
+		attributeFilter: ["class"],
+	});
+	const setupMermaid = () => window.swup.hooks.on("page:view", renderMermaid);
+	if (window.swup) {
+		setupMermaid();
+	} else {
+		document.addEventListener("swup:enable", setupMermaid);
+	}
 }
 </script>
 

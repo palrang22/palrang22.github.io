@@ -3,6 +3,7 @@ import { Icon } from "astro-icon/components";
 import I18nKey from "../../i18n/i18nKey";
 import { i18n } from "../../i18n/translation";
 import { getCategoryTree } from "../../utils/content-utils";
+import WidgetToggleButton from "../control/WidgetToggleButton.astro";
 import WidgetLayout from "./WidgetLayout.astro";
 
 const tree = await getCategoryTree();
@@ -30,20 +31,14 @@ const badgeClass = `shrink-0 px-1.5 h-6 min-w-[1.5rem] rounded-md text-xs font-m
 
 <WidgetLayout name={i18n(I18nKey.categories)} id="categories" isCollapsed={isCollapsed} collapsedHeight={collapsedHeight}
               class={className} style={style}>
-    <button slot="action" type="button" data-all-open="false"
-            class="category-toggle group btn-plain rounded-lg h-8 px-2 gap-1 text-sm font-medium">
-        <Icon name="material-symbols:unfold-more-rounded" class="text-lg group-data-[all-open=true]:hidden"></Icon>
-        <Icon name="material-symbols:unfold-less-rounded" class="text-lg hidden group-data-[all-open=true]:block"></Icon>
-        <span class="group-data-[all-open=true]:hidden">모두 열기</span>
-        <span class="hidden group-data-[all-open=true]:inline">모두 닫기</span>
-    </button>
+    <WidgetToggleButton slot="action" class="category-toggle" />
     <ul class="category-tree">
         {tree.map((top) => (
             <li>
                 <details>
                     <summary class={rowClass} aria-label={`${top.name} 하위 카테고리 펼치기`}>
                         <Icon name="material-symbols:chevron-right-rounded" class="chevron shrink-0 text-lg text-30 transition-transform"></Icon>
-                        <Icon name="material-symbols:folder-rounded" class="folder-closed shrink-0 text-lg text-[var(--primary)]"></Icon>
+                        <Icon name="material-symbols:folder-rounded" class="folder-closed shrink-0 text-lg text-neutral-400 dark:text-neutral-500 transition group-hover:text-[var(--primary)]"></Icon>
                         <Icon name="material-symbols:folder-open-rounded" class="folder-open shrink-0 text-lg text-[var(--primary)]"></Icon>
                         <a href={top.url} class={linkClass} aria-label={`View all posts in the ${top.name} category`}>{top.name}</a>
                         <span class={badgeClass}>{top.count}</span>
@@ -52,7 +47,7 @@ const badgeClass = `shrink-0 px-1.5 h-6 min-w-[1.5rem] rounded-md text-xs font-m
                         {top.children.map((sub) => (
                             <li>
                                 <a href={sub.url} class={rowClass} aria-label={`View all posts in the ${top.name} / ${sub.name} category`}>
-                                    <Icon name="material-symbols:folder-outline-rounded" class="shrink-0 text-base text-[var(--primary)] opacity-80"></Icon>
+                                    <Icon name="material-symbols:folder-outline-rounded" class="shrink-0 text-base text-neutral-400 dark:text-neutral-500 transition group-hover:text-[var(--primary)]"></Icon>
                                     <span class="flex-1 min-w-0 truncate group-hover:text-[var(--primary)] transition">{sub.name}</span>
                                     <span class={badgeClass}>{sub.count}</span>
                                 </a>
@@ -86,12 +81,14 @@ const badgeClass = `shrink-0 px-1.5 h-6 min-w-[1.5rem] rounded-md text-xs font-m
 </style>
 
 <script>
-// The sidebar sits outside swup's containers, so this runs once per full page load.
+// swup's scripts plugin re-runs inline scripts on every navigation while the sidebar (outside swup's
+// containers) stays, so bind once: a second listener would undo every click.
 const widget = document.querySelector<HTMLElement & { setCollapsed(collapsed: boolean): void }>(
 	'widget-layout[data-id="categories"]',
 );
 const toggle = widget?.querySelector<HTMLButtonElement>(".category-toggle");
-if (widget && toggle) {
+if (widget && toggle && !toggle.dataset.bound) {
+	toggle.dataset.bound = "true";
 	const folders = [...widget.querySelectorAll<HTMLDetailsElement>(".category-tree details")];
 	const sync = () => {
 		toggle.dataset.allOpen = String(folders.every((d) => d.open));

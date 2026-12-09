@@ -5,7 +5,7 @@ description: ""
 image: "./2026-08-28-gc-2026-09-01-14-56-36.png"
 tags: ["gcp", "gcloud", "클라우드", "입문", "cli"]
 category: ["Cloud", "GCP 기초"]
-draft: false
+draft: true
 ---
 
 # 서론

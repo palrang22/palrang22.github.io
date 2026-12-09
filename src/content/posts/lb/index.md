@@ -5,7 +5,7 @@ description: ""
 image: "./image-1.png"
 tags: ["google-cloud", "cloud", "로드밸런서", "lb"]
 category: ["Cloud", "네트워킹"]
-draft: false
+draft: true
 ---
 
 ## 들서론

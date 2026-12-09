@@ -1,0 +1,16 @@
+---
+import { Icon } from "astro-icon/components";
+
+/* "모두 열기 / 모두 닫기" button for a widget header; the widget's script flips data-all-open */
+interface Props {
+	class?: string;
+}
+const className = Astro.props.class;
+---
+<button type="button" data-all-open="false"
+        class:list={["group btn-plain rounded-lg h-8 px-2 gap-1 text-sm font-medium", className]}>
+    <Icon name="material-symbols:unfold-more-rounded" class="text-lg group-data-[all-open=true]:hidden"></Icon>
+    <Icon name="material-symbols:unfold-less-rounded" class="text-lg hidden group-data-[all-open=true]:block"></Icon>
+    <span class="group-data-[all-open=true]:hidden">모두 열기</span>
+    <span class="hidden group-data-[all-open=true]:inline">모두 닫기</span>
+</button>

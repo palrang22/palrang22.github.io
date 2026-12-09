@@ -59,12 +59,13 @@ const className = Astro.props.class;
             return this.querySelector(`#${this.dataset.id}`)!.classList.contains('collapsed');
         }
 
-        /** No-op for widgets that are never collapsed. */
+        /** No-op for widgets that are never collapsed. Fires `collapsechange` so header toggles can follow the bottom button. */
         setCollapsed(collapsed: boolean) {
             if (this.dataset.isCollapsed !== "true")
                 return;
             this.querySelector(`#${this.dataset.id}`)!.classList.toggle('collapsed', collapsed);
             (this.querySelector('.expand-btn') as HTMLElement).dataset.expanded = String(!collapsed);
+            this.dispatchEvent(new CustomEvent('collapsechange'));
         }
     }
 

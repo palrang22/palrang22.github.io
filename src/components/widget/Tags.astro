@@ -4,6 +4,7 @@ import I18nKey from "../../i18n/i18nKey";
 import { i18n } from "../../i18n/translation";
 import { getTagList } from "../../utils/content-utils";
 import ButtonTag from "../control/ButtonTag.astro";
+import WidgetToggleButton from "../control/WidgetToggleButton.astro";
 import WidgetLayout from "./WidgetLayout.astro";
 
 const tags = await getTagList();
@@ -20,6 +21,7 @@ const className = Astro.props.class;
 const style = Astro.props.style;
 ---
 <WidgetLayout name={i18n(I18nKey.tags)} id="tags" isCollapsed={isCollapsed} collapsedHeight={COLLAPSED_HEIGHT} class={className} style={style}>
+    {isCollapsed && <WidgetToggleButton slot="action" class="tag-toggle" />}
     <div class="flex gap-2 flex-wrap">
         {tags.map(t => (
             <ButtonTag href={t.url} label={`View all posts with the ${t.name} tag`}>
@@ -28,3 +30,19 @@ const style = Astro.props.style;
         ))}
     </div>
 </WidgetLayout>
+
+<script>
+// Header toggle = the bottom 더 보기/접기 button; both go through setCollapsed, which fires `collapsechange`.
+// Bound once: swup re-runs this script on navigation but keeps the sidebar (see Categories.astro).
+const widget = document.querySelector<
+	HTMLElement & { setCollapsed(collapsed: boolean): void; isCollapsed(): boolean }
+>('widget-layout[data-id="tags"]');
+const toggle = widget?.querySelector<HTMLButtonElement>(".tag-toggle");
+if (widget && toggle && !toggle.dataset.bound) {
+	toggle.dataset.bound = "true";
+	toggle.addEventListener("click", () => widget.setCollapsed(!widget.isCollapsed()));
+	widget.addEventListener("collapsechange", () => {
+		toggle.dataset.allOpen = String(!widget.isCollapsed());
+	});
+}
+</script>

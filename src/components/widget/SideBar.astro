@@ -12,11 +12,36 @@ interface Props {
 const className = Astro.props.class;
 ---
 <div id="sidebar" class:list={[className, "w-full"]}>
-    <div class="flex flex-col w-full gap-4 mb-4">
+    <!-- On desktop the sidebar sticks and scrolls on its own, so the tag list is reachable without scrolling the post.
+         Its max height is fitted to the space below its current top (see script): before the page scrolls it sits
+         under the navbar, so a fixed calc(100vh - 2rem) would push its end below the viewport. -->
+    <div id="sidebar-sticky" class="transition-[top] duration-700 flex flex-col w-full gap-4 sticky top-4 [&>*]:shrink-0
+        lg:max-h-[var(--sidebar-max-h,calc(100vh_-_2rem))] lg:overflow-y-auto lg:overscroll-contain lg:rounded-[var(--radius-large)] hide-scrollbar">
         <Profile></Profile>
-    </div>
-    <div id="sidebar-sticky" class="transition-all duration-700 flex flex-col w-full gap-4 top-4 sticky top-4">
         <Categories class="onload-animation" style="animation-delay: 150ms"></Categories>
         <Tag class="onload-animation" style="animation-delay: 200ms"></Tag>
     </div>
 </div>
+
+<script>
+// Bound once: swup re-runs scripts on navigation but keeps the sidebar.
+const sidebar = document.getElementById("sidebar-sticky");
+if (sidebar && !sidebar.dataset.bound) {
+	sidebar.dataset.bound = "true";
+	const BOTTOM_GAP = 16;
+	let queued = false;
+	const fit = () => {
+		queued = false;
+		const top = Math.max(sidebar.getBoundingClientRect().top, 0);
+		sidebar.style.setProperty("--sidebar-max-h", `${window.innerHeight - top - BOTTOM_GAP}px`);
+	};
+	const queueFit = () => {
+		if (queued) return;
+		queued = true;
+		requestAnimationFrame(fit);
+	};
+	window.addEventListener("scroll", queueFit, { passive: true });
+	window.addEventListener("resize", queueFit);
+	fit();
+}
+</script>

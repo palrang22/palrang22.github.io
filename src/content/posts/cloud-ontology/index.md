@@ -4,7 +4,7 @@ published: 2026-10-20T18:00:00+09:00
 description: ""
 tags: ["google-cloud", "knowledge-catalog", "agentic-data-cloud", "ontology", "okf", "mcp", "graph", "spanner", "bigquery"]
 category: ["Cloud", "AI"]
-draft: false
+draft: true
 ---
 
 Google 공식 명칭: **Agentic Data Cloud**

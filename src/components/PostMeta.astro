@@ -11,17 +11,8 @@ interface Props {
 	updated?: Date;
 	tags: string[];
 	category: [string, string];
-	hideTagsForMobile?: boolean;
-	hideUpdateDate?: boolean;
 }
-const {
-	published,
-	updated,
-	tags,
-	category,
-	hideTagsForMobile = false,
-	hideUpdateDate = false,
-} = Astro.props;
+const { published, updated, tags, category } = Astro.props;
 const className = Astro.props.class;
 ---
 
@@ -36,7 +27,7 @@ const className = Astro.props.class;
     </div>
 
     <!-- update date -->
-    {!hideUpdateDate && updated && updated.getTime() !== published.getTime() && (
+    {updated && updated.getTime() !== published.getTime() && (
         <div class="flex items-center">
             <div class="meta-icon"
             >
@@ -65,7 +56,7 @@ const className = Astro.props.class;
     </div>
 
     <!-- tags -->
-    <div class:list={["items-center", {"flex": !hideTagsForMobile, "hidden md:flex": hideTagsForMobile}]}>
+    <div class="flex items-center">
         <div class="meta-icon"
         >
             <Icon name="material-symbols:tag-rounded" class="text-lg"></Icon>
