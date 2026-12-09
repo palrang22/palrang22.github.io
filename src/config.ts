@@ -7,8 +7,8 @@ import type {
 } from "./types/config";
 
 export const siteConfig: SiteConfig = {
-	title: "Palrang22",
-	subtitle: "클라우드 공부방",
+	title: "palrang22의 블로그",
+	subtitle: "", // shown after the title on the home page tab when set
 	lang: "ko", // Language code, e.g. 'en', 'zh_CN', 'ja', etc.
 	themeColor: {
 		hue: 273, // Hue of the accent color #7287fd; --primary itself is pinned in src/styles/variables.styl

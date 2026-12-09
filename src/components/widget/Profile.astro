@@ -1,18 +1,16 @@
 ---
 import { Icon } from "astro-icon/components";
 import { profileConfig } from "../../config";
-import { url } from "../../utils/url-utils";
 import ImageWrapper from "../misc/ImageWrapper.astro";
 
 const config = profileConfig;
 ---
 <div class="card-base flex items-center gap-4 px-5 py-4">
-    <a aria-label="Go to About Page" href={url('/about/')}
-       class="shrink-0 block w-16 h-16 rounded-full overflow-hidden transition hover:opacity-80 active:scale-95">
+    <div class="shrink-0 w-16 h-16 rounded-full overflow-hidden">
         <ImageWrapper src={config.avatar || ""} alt="Profile Image of the Author" class="w-full h-full"></ImageWrapper>
-    </a>
+    </div>
     <div class="min-w-0">
-        <a href={url('/about/')} class="block font-bold text-lg text-90 transition hover:text-[var(--primary)]">{config.name}</a>
+        <div class="font-bold text-lg text-90 transition">{config.name}</div>
         {config.bio && <div class="text-sm text-50 transition">{config.bio}</div>}
         <div class="flex gap-1 mt-1 -ml-1.5">
             {config.links.map(item =>
