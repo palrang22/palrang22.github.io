@@ -29,6 +29,13 @@ const badgeClass = `shrink-0 px-2 h-7 min-w-[2rem] rounded-lg text-sm font-bold 
 
 <WidgetLayout name={i18n(I18nKey.categories)} id="categories" isCollapsed={isCollapsed} collapsedHeight={collapsedHeight}
               class={className} style={style}>
+    <button slot="action" type="button" data-all-open="false"
+            class="category-toggle group btn-plain rounded-lg h-8 px-2 gap-1 text-sm font-medium">
+        <Icon name="material-symbols:unfold-more-rounded" class="text-lg group-data-[all-open=true]:hidden"></Icon>
+        <Icon name="material-symbols:unfold-less-rounded" class="text-lg hidden group-data-[all-open=true]:block"></Icon>
+        <span class="group-data-[all-open=true]:hidden">모두 열기</span>
+        <span class="hidden group-data-[all-open=true]:inline">모두 닫기</span>
+    </button>
     <ul class="category-tree">
         {tree.map((top) => (
             <li>
@@ -76,3 +83,24 @@ const badgeClass = `shrink-0 px-2 h-7 min-w-[2rem] rounded-lg text-sm font-bold 
         display: block;
     }
 </style>
+
+<script>
+// The sidebar sits outside swup's containers, so this runs once per full page load.
+const widget = document.querySelector<HTMLElement & { setCollapsed(collapsed: boolean): void }>(
+	'widget-layout[data-id="categories"]',
+);
+const toggle = widget?.querySelector<HTMLButtonElement>(".category-toggle");
+if (widget && toggle) {
+	const folders = [...widget.querySelectorAll<HTMLDetailsElement>(".category-tree details")];
+	const sync = () => {
+		toggle.dataset.allOpen = String(folders.every((d) => d.open));
+	};
+	toggle.addEventListener("click", () => {
+		const open = toggle.dataset.allOpen !== "true";
+		for (const d of folders) d.open = open;
+		widget.setCollapsed(!open);
+		sync();
+	});
+	for (const d of folders) d.addEventListener("toggle", sync);
+}
+</script>

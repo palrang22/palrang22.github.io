@@ -22,6 +22,7 @@ import { GithubCardComponent } from "./src/plugins/rehype-component-github-card.
 import { parseDirectiveNode } from "./src/plugins/remark-directive-rehype.js";
 import { remarkExcerpt } from "./src/plugins/remark-excerpt.js";
 import { remarkMermaid } from "./src/plugins/remark-mermaid.js";
+import { remarkLineBreaks } from "./src/plugins/remark-line-breaks.js";
 import remarkCjkFriendly from "remark-cjk-friendly"; /* **강조**로 처럼 한글이 바로 붙은 강조도 인식 */
 import { remarkReadingTime } from "./src/plugins/remark-reading-time.mjs";
 import { pluginCustomCopyButton } from "./src/plugins/expressive-code/custom-copy-button.js";
@@ -108,6 +109,7 @@ export default defineConfig({
 		remarkPlugins: [
 			remarkMath,
 			remarkCjkFriendly,
+			remarkLineBreaks,
 			remarkMermaid,
 			remarkReadingTime,
 			remarkExcerpt,

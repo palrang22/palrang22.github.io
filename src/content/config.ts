@@ -12,6 +12,11 @@ const postsCollection = defineCollection({
 		/* [대주제, 소주제] */
 		category: z.tuple([z.string().trim().min(1), z.string().trim().min(1)]),
 		lang: z.string().optional().default(""),
+		/* velog 이관 글: 원래 시리즈명, 원본 URL */
+		series: z.string().optional(),
+		source: z.string().url().optional(),
+		/* 문단 안 줄바꿈을 그대로 <br>로 (velog 방식) */
+		lineBreaks: z.boolean().optional().default(false),
 
 		/* For internal use */
 		prevTitle: z.string().default(""),
